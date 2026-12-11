@@ -136,6 +136,15 @@ local defaults = {
       mode = "n",
       key = "<leader>ry",
     },
+    -- Send review to an OpenChamber session
+    send = {
+      mode = "n",
+      key = "<leader>rM",
+    },
+    send_comment = {
+      mode = "n",
+      key = "<leader>rm",
+    },
     -- Show comment at cursor
     show_comment = {
       mode = "n",

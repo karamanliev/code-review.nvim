@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Send all comments (`<leader>rM`, `:CodeReviewSend`) or the nearest one (`<leader>rm`, `:CodeReviewSendComment`) to an OpenChamber session through the `openchamber` CLI; sent comments are removed
 - Native [Snacks.nvim](https://github.com/folke/snacks.nvim) picker integration for comments and threads
 - Delete items directly in the Snacks picker list (`dd` / `<C-d>`); thread rows delete the entire thread
 - Edit comments via `<leader>re` (`:CodeReviewEditComment`), or from the Snacks picker with `e` / `<C-e>`; the input window is prefilled with the existing text

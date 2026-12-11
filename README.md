@@ -343,6 +343,8 @@ end
 | `:CodeReviewSave [path]`     | `<leader>rw`   | Save review to file                                         |
 | `:CodeReviewCopy`            | `<leader>rY`   | Copy review to clipboard                                    |
 | `:CodeReviewCopyComment`     | `<leader>ry`   | Copy comment under cursor, or nearest in current file        |
+| `:CodeReviewSend`            | `<leader>rM`   | Send all comments to an OpenChamber session, then clear them |
+| `:CodeReviewSendComment`     | `<leader>rm`   | Send nearest comment to an OpenChamber session, then clear it |
 | `:CodeReviewToggleHud`       | `<leader>rt`   | Toggle the live comments box                                 |
 | `:CodeReviewFocusHud`        | `<leader>rf`   | Open and focus the live comments box                         |
 | `:CodeReviewClear`           | `<leader>rX`   | Clear all review comments                                   |

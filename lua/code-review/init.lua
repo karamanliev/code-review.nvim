@@ -59,6 +59,14 @@ function M.setup(opts)
     M.copy_comment_at_cursor()
   end, { desc = "Copy nearest comment to clipboard" })
 
+  vim.api.nvim_create_user_command("CodeReviewSend", function()
+    M.send()
+  end, { desc = "Send review to OpenChamber" })
+
+  vim.api.nvim_create_user_command("CodeReviewSendComment", function()
+    M.send_comment_at_cursor()
+  end, { desc = "Send nearest comment to OpenChamber" })
+
   vim.api.nvim_create_user_command("CodeReviewShowComment", function()
     M.show_comment_at_cursor()
   end, { desc = "Show comment at cursor position" })
@@ -127,6 +135,8 @@ function M.setup(opts)
             save = "Save review to file",
             copy = "Copy review to clipboard",
             copy_comment = "Copy nearest comment to clipboard",
+            send = "Send review to OpenChamber",
+            send_comment = "Send nearest comment to OpenChamber",
             show_comment = "Show comment at cursor",
             list_comments = "List all comments",
             quickfix = "List all comments in quickfix",
@@ -148,6 +158,8 @@ function M.setup(opts)
             save = M.save,
             copy = M.copy,
             copy_comment = M.copy_comment_at_cursor,
+            send = M.send,
+            send_comment = M.send_comment_at_cursor,
             show_comment = M.show_comment_at_cursor,
             list_comments = M.list_comments,
             quickfix = M.list_quickfix,
@@ -305,6 +317,34 @@ function M.copy_comment_at_cursor()
   with_nearest_comment("copy", function(item)
     vim.fn.setreg("+", formatter.format({ item }))
     vim.notify("Comment copied to clipboard")
+  end)
+end
+
+--- Send comments to an OpenChamber session and remove them once accepted
+---@param comments table[]
+local function send_comments(comments)
+  require("code-review.openchamber").send(formatter.format(comments), function()
+    for _, item in ipairs(comments) do
+      state.delete_comment(item.id)
+    end
+  end)
+end
+
+--- Send all comments to an OpenChamber session
+function M.send()
+  local comments = state.get_comments()
+  if #comments == 0 then
+    vim.notify("No comments to send", vim.log.levels.WARN)
+    return
+  end
+
+  send_comments(vim.list_extend({}, comments))
+end
+
+--- Send the nearest comment in the current file to an OpenChamber session
+function M.send_comment_at_cursor()
+  with_nearest_comment("send", function(item)
+    send_comments({ item })
   end)
 end
 
