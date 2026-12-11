@@ -343,6 +343,8 @@ end
 | `:CodeReviewSave [path]`     | `<leader>rw`   | Save review to file                                         |
 | `:CodeReviewCopy`            | `<leader>rY`   | Copy review to clipboard                                    |
 | `:CodeReviewCopyComment`     | `<leader>ry`   | Copy comment under cursor, or nearest in current file        |
+| `:CodeReviewCommentSend`     | `<leader>ro`   | Add a comment and send it to OpenChamber on submit           |
+| `:CodeReviewSession`         | `<leader>rS`   | Choose the OpenChamber session to send to                    |
 | `:CodeReviewSend`            | `<leader>rM`   | Send all comments to an OpenChamber session, then clear them |
 | `:CodeReviewSendComment`     | `<leader>rm`   | Send nearest comment to an OpenChamber session, then clear it |
 | `:CodeReviewToggleHud`       | `<leader>rt`   | Toggle the live comments box                                 |
@@ -402,7 +404,7 @@ Comments automatically create discussion threads. You can:
 
 - **Reply to comments**: Use `<leader>rr` to reply to existing comments
 - **Create new threads**: Use `<leader>ra` to start a new thread on the same line
-- **Resolve threads**: Use `<leader>ro` to mark a thread as resolved
+- **Resolve threads**: Use `<leader>rv` to mark a thread as resolved
 - Thread status is displayed in the comment list:
   - `[!]` Action Required - awaiting response from code author (Claude Code)
   - `[⏳]` Waiting Review - awaiting reviewer response

@@ -10,7 +10,9 @@ local ns_context = vim.api.nvim_create_namespace("code_review_context")
 
 --- Add a comment at the current location
 ---@param context_lines number? Number of context lines
-function M.add(context_lines)
+---@param opts { title: string?, on_added: fun(id: string)? }?
+function M.add(context_lines, opts)
+  opts = opts or {}
   -- Get the current selection context
   local context = utils.get_selection_context(context_lines)
 
@@ -44,7 +46,7 @@ function M.add(context_lines)
     }
 
     -- Add to state (state will handle UI refresh)
-    state.add_comment(comment_data)
+    local id = state.add_comment(comment_data)
 
     -- Copy to clipboard if enabled
     local config = require("code-review.config")
@@ -52,6 +54,10 @@ function M.add(context_lines)
       local formatter = require("code-review.formatter")
       local formatted_text = formatter.format({ comment_data })
       utils.copy_to_clipboard(formatted_text)
+    end
+
+    if opts.on_added then
+      return opts.on_added(id)
     end
 
     vim.notify(
@@ -62,7 +68,7 @@ function M.add(context_lines)
         context.line_start ~= context.line_end and "-" .. context.line_end or ""
       )
     )
-  end, context)
+  end, context, opts.title)
 end
 
 -- Forward declarations

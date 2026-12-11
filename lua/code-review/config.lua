@@ -145,6 +145,16 @@ local defaults = {
       mode = "n",
       key = "<leader>rm",
     },
+    -- Add comment at cursor/selection and send it right away
+    add_and_send = {
+      mode = { "n", "v" },
+      key = "<leader>ro",
+    },
+    -- Choose the session comments are sent to
+    pick_session = {
+      mode = "n",
+      key = "<leader>rS",
+    },
     -- Show comment at cursor
     show_comment = {
       mode = "n",
@@ -178,7 +188,7 @@ local defaults = {
     -- Resolve thread at cursor
     resolve_thread = {
       mode = "n",
-      key = "<leader>ro",
+      key = "<leader>rv",
     },
   },
   -- Integration settings

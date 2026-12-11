@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Send all comments (`<leader>rM`, `:CodeReviewSend`) or the nearest one (`<leader>rm`, `:CodeReviewSendComment`) to an OpenChamber session through the `openchamber` CLI; sent comments are removed
+- Write a comment and send it on submit (`<leader>ro`, `:CodeReviewCommentSend`)
+- The chosen OpenChamber session is remembered per directory until Neovim exits; change it with `<leader>rS` (`:CodeReviewSession`). Resolving a thread moved from `<leader>ro` to `<leader>rv`
 - Native [Snacks.nvim](https://github.com/folke/snacks.nvim) picker integration for comments and threads
 - Delete items directly in the Snacks picker list (`dd` / `<C-d>`); thread rows delete the entire thread
 - Edit comments via `<leader>re` (`:CodeReviewEditComment`), or from the Snacks picker with `e` / `<C-e>`; the input window is prefilled with the existing text

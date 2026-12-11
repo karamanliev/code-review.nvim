@@ -67,6 +67,14 @@ function M.setup(opts)
     M.send_comment_at_cursor()
   end, { desc = "Send nearest comment to OpenChamber" })
 
+  vim.api.nvim_create_user_command("CodeReviewCommentSend", function(args)
+    M.add_and_send(tonumber(args.args))
+  end, { desc = "Add a comment and send it to OpenChamber", nargs = "?" })
+
+  vim.api.nvim_create_user_command("CodeReviewSession", function()
+    M.pick_session()
+  end, { desc = "Choose the OpenChamber session to send to" })
+
   vim.api.nvim_create_user_command("CodeReviewShowComment", function()
     M.show_comment_at_cursor()
   end, { desc = "Show comment at cursor position" })
@@ -137,6 +145,8 @@ function M.setup(opts)
             copy_comment = "Copy nearest comment to clipboard",
             send = "Send review to OpenChamber",
             send_comment = "Send nearest comment to OpenChamber",
+            add_and_send = "Add review comment and send it",
+            pick_session = "Choose OpenChamber session",
             show_comment = "Show comment at cursor",
             list_comments = "List all comments",
             quickfix = "List all comments in quickfix",
@@ -160,6 +170,10 @@ function M.setup(opts)
             copy_comment = M.copy_comment_at_cursor,
             send = M.send,
             send_comment = M.send_comment_at_cursor,
+            add_and_send = function()
+              M.add_and_send(vim.v.count > 0 and vim.v.count or nil)
+            end,
+            pick_session = M.pick_session,
             show_comment = M.show_comment_at_cursor,
             list_comments = M.list_comments,
             quickfix = M.list_quickfix,
@@ -339,6 +353,24 @@ function M.send()
   end
 
   send_comments(vim.list_extend({}, comments))
+end
+
+--- Write a comment and send it to an OpenChamber session on submit
+---@param context_lines number? Number of lines before/after to include
+function M.add_and_send(context_lines)
+  local session = require("code-review.openchamber").target()
+  comment.add(context_lines, {
+    title = session and string.format(" Send to %s ", session.title or session.id) or " Send Comment ",
+    -- The comment is stored first, so it survives a cancelled or failed send
+    on_added = function(id)
+      send_comments({ state.get_comment(id) })
+    end,
+  })
+end
+
+--- Choose the OpenChamber session that comments are sent to
+function M.pick_session()
+  require("code-review.openchamber").pick()
 end
 
 --- Send the nearest comment in the current file to an OpenChamber session
